@@ -1,0 +1,191 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+  overflow: hidden;
+}
+
+#localStorageSection {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  background-color: #000;
+  color: #fff;
+  position: relative;
+
+  & > p {
+    color: #ffffff50;
+  }
+}
+#localStorageSection * {
+  z-index: 10;
+}
+#localStorageSection::before {
+  content: "";
+  position: absolute;
+  /* top: 0; */
+  /* left: 0; */
+  width: 80%;
+  height: 80%;
+  background-color: #333;
+  border-radius: 50%;
+  opacity: 10%;
+}
+#localStorageSection::after {
+  content: "";
+  position: absolute;
+  /* top: 0; */
+  /* left: 0; */
+  width: 60%;
+  height: 60%;
+  background-color: #333;
+  border-radius: 50%;
+  opacity: 10%;
+}
+
+#LSInput {
+  padding: 5px 15px;
+  border-radius: 5px;
+  border: 2px solid #fff;
+  /* font-size: 1.2rem; */
+}
+
+#savebtn {
+  padding: 5px 15px;
+  cursor: pointer;
+  font-weight: bold;
+  position: relative;
+  background-color: #fff;
+  border: 2px solid #fff;
+  border-radius: 10px;
+
+  &:hover {
+    &::before {
+      content: "Save";
+      position: absolute;
+      border-radius: 10px;
+      width: 0%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background-color: #00ffff;
+      animation: anm2 1s forwards ease;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+}
+
+@keyframes anm2 {
+  to {
+    width: 100%;
+  }
+}
+
+#dataList {
+  list-style: none;
+  min-height: 200px;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-gap: 5px;
+  overflow-y: scroll;
+  margin-bottom: 50px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  li {
+    font-size: 1.2rem;
+    background-color: red;
+    width: 400px;
+    /* padding: ; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    cursor: pointer;
+    min-height: 40px;
+    max-height: 50px;
+
+    &:nth-child(even) {
+      background-color: #00ffff10;
+    }
+    &:nth-child(odd) {
+      background-color: #ffffff10;
+    }
+  }
+}
+
+#LSHeader {
+  margin-top: 20px;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    /* width: 100%; */
+    height: 2px;
+    background-color: #fff;
+    right: 0;
+    bottom: 0;
+    transition: all 3s;
+    animation: anm1 5s forwards infinite;
+  }
+}
+@keyframes anm1 {
+  0% {
+    width: 0%;
+    right: 0;
+  }
+  25% {
+    width: 50%;
+    right: 0;
+  }
+  50% {
+    width: 100%;
+    right: 0;
+  }
+  75% {
+    width: 50%;
+    right: 0;
+  }
+  100% {
+    width: 0%;
+    right: 0;
+  }
+}
+
+footer {
+  color: #fff;
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  font-size: clamp(0.5rem, 3vw, 0.8rem);
+  padding-bottom: 5px;
+}
+
+@media (max-width: 400px) {
+  #LSInput {
+    max-width: 100px;
+  }
+  #dataList li {
+    max-width: 80vw;
+  }
+}
